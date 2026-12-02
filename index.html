@@ -96,6 +96,7 @@
     </div>
   </header>
 
+  <main id="main-view">
   <!-- Hero Section -->
   <section id="home" class="relative overflow-hidden bg-crimson text-white">
     <div class="grid-paper pointer-events-none absolute inset-0 opacity-20"></div>
@@ -231,26 +232,12 @@
           </h2>
         </div>
         <p class="max-w-md text-sm text-neutral-600">
-          Filter by brand or click any poster to inspect it in full-screen lightbox view.
+          Select any brand below to open its full campaign showcase page.
         </p>
       </div>
 
-      <!-- Filter Tabs -->
+      <!-- Brand Page Cards -->
       <div id="project-filters" class="mt-8 grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4">
-        <!-- Rendered by JS -->
-      </div>
-
-      <!-- Active Project Summary Banner -->
-      <div id="project-banner" class="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-crimson/15 bg-white px-5 py-4 shadow-sm">
-        <div>
-          <h3 id="banner-title" class="font-serif text-xl font-bold italic text-crimson">All Brand Projects</h3>
-          <p id="banner-desc" class="text-sm text-neutral-600">Showing all 62 campaign visuals across 10 featured brands.</p>
-        </div>
-        <span id="banner-count" class="rounded-full bg-crimson-soft px-3.5 py-1 text-xs font-semibold text-crimson">68 Visuals</span>
-      </div>
-
-      <!-- Gallery Grid -->
-      <div id="gallery-grid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         <!-- Rendered by JS -->
       </div>
     </div>
@@ -400,6 +387,77 @@
       <p class="mt-1 text-xs text-white/75">Promoter &amp; Creative Designer · 50+ Brands</p>
     </div>
   </footer>
+
+  </main>
+
+  <!-- Dedicated Brand Page View -->
+  <section id="brand-page-view" class="hidden min-h-screen grid-paper pb-20">
+    <!-- Brand Hero Banner -->
+    <div class="relative overflow-hidden bg-crimson text-white">
+      <div class="grid-paper pointer-events-none absolute inset-0 opacity-20"></div>
+      <div class="relative mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button id="brand-back-btn" type="button" class="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-4 py-2 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white hover:text-crimson">
+            <i data-lucide="arrow-left" class="h-4 w-4"></i>
+            <span>Back to Portfolio</span>
+          </button>
+          <div class="flex items-center gap-2">
+            <button id="brand-prev-btn" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20 sm:text-sm">
+              <i data-lucide="chevron-left" class="h-4 w-4"></i>
+              <span id="brand-prev-label">Prev</span>
+            </button>
+            <button id="brand-next-btn" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20 sm:text-sm">
+              <span id="brand-next-label">Next</span>
+              <i data-lucide="chevron-right" class="h-4 w-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+          <div class="h-20 w-20 shrink-0 overflow-hidden rounded-2xl border-4 border-white bg-cream shadow-xl sm:h-24 sm:w-24">
+            <img id="bp-logo" src="" alt="Brand logo" class="h-full w-full object-cover" />
+          </div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="rounded-full bg-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-white">Brand Showcase</span>
+              <span id="bp-count" class="rounded-full bg-white px-3 py-1 text-xs font-bold text-crimson">0 Visuals</span>
+            </div>
+            <h1 id="bp-title" class="mt-3 font-serif text-3xl font-bold italic sm:text-5xl">Brand Name</h1>
+            <p id="bp-desc" class="mt-3 max-w-2xl text-sm leading-relaxed text-white/90 sm:text-base"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Brand Gallery Grid -->
+    <div class="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-6">
+        <p class="text-sm font-medium text-neutral-600">Click any poster or video to view full screen.</p>
+      </div>
+
+      <div id="brand-gallery-grid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Bottom Brand Page Actions -->
+      <div class="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-crimson/15 bg-white p-6 shadow-sm">
+        <div>
+          <h3 class="font-serif text-xl font-bold italic text-neutral-900">Want visuals like this for your brand?</h3>
+          <p class="mt-1 text-sm text-neutral-600">Contact Ratana for poster design, AI visuals, and brand promotion.</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button id="brand-back-bottom-btn" type="button" class="inline-flex items-center gap-2 rounded-full border border-crimson/25 bg-cream px-5 py-2.5 text-sm font-semibold text-crimson transition hover:border-crimson">
+            <i data-lucide="grid" class="h-4 w-4"></i>
+            <span>All Brands</span>
+          </button>
+          <button id="brand-contact-btn" type="button" class="inline-flex items-center gap-2 rounded-full bg-crimson px-5 py-2.5 text-sm font-semibold text-white shadow-md transition hover:bg-crimson-dark">
+            <i data-lucide="send" class="h-4 w-4"></i>
+            <span>Contact Ratana</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Lightbox Modal -->
   <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm">
@@ -660,60 +718,53 @@
         return { id: p.id, short: p.short, count: p.items.length, thumb };
       });
 
-      container.innerHTML = buttons.map(btn => {
-        const isActive = activeFilter === btn.id;
-        return `
-          <button type="button" data-filter="${btn.id}" class="filter-btn group flex items-center gap-3.5 rounded-2xl border-2 p-3 text-left transition-all duration-200 sm:p-3.5 ${
-            isActive
-              ? 'border-crimson bg-crimson text-white shadow-lg ring-2 ring-crimson/25'
-              : 'border-crimson/15 bg-white text-neutral-900 shadow-sm hover:-translate-y-0.5 hover:border-crimson hover:shadow-md'
-          }">
-            <div class="h-12 w-12 shrink-0 overflow-hidden rounded-xl sm:h-14 sm:w-14 ${
-              isActive ? 'ring-2 ring-white/80 bg-white/10' : 'ring-1 ring-crimson/15 bg-cream-dark'
-            }">
-              <img src="${btn.thumb}" alt="${btn.short} logo" class="h-full w-full object-cover transition duration-300 group-hover:scale-110" />
-            </div>
-            <div class="min-w-0 flex-1">
-              <span class="block truncate font-serif text-base font-bold leading-tight sm:text-lg ${
-                isActive ? 'text-white' : 'text-neutral-900 group-hover:text-crimson'
-              }">${btn.short}</span>
-              <span class="mt-1 inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-                isActive ? 'bg-white/20 text-white' : 'bg-crimson-soft text-crimson'
-              }">${btn.count} Visuals</span>
-            </div>
-          </button>
-        `;
-      }).join('');
+      container.innerHTML = buttons.map(btn => `
+        <button type="button" data-filter="${btn.id}" class="filter-btn group flex items-center gap-3.5 rounded-2xl border-2 border-crimson/15 bg-white p-3 text-left text-neutral-900 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-crimson hover:shadow-lg sm:p-4">
+          <div class="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-cream-dark ring-1 ring-crimson/15 sm:h-14 sm:w-14">
+            <img src="${btn.thumb}" alt="${btn.short} logo" class="h-full w-full object-cover transition duration-300 group-hover:scale-110" />
+          </div>
+          <div class="min-w-0 flex-1">
+            <span class="block truncate font-serif text-base font-bold leading-tight text-neutral-900 group-hover:text-crimson sm:text-lg">${btn.short}</span>
+            <span class="mt-1 inline-block rounded-full bg-crimson-soft px-2 py-0.5 text-[11px] font-semibold text-crimson">${btn.count} Visuals</span>
+          </div>
+          <span class="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream text-crimson transition group-hover:bg-crimson group-hover:text-white sm:flex">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </button>
+      `).join('');
 
       container.querySelectorAll('.filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          activeFilter = btn.dataset.filter;
-          renderFilters();
-          renderGallery();
+          openBrandPage(btn.dataset.filter, true);
         });
       });
     }
 
-    function renderGallery() {
-      const grid = document.getElementById('gallery-grid');
-      const bannerTitle = document.getElementById('banner-title');
-      const bannerDesc = document.getElementById('banner-desc');
-      const bannerCount = document.getElementById('banner-count');
+    function openBrandPage(brandId, pushHash) {
+      const idx = PROJECTS.findIndex(p => p.id === brandId);
+      if (idx === -1) return;
+      const proj = PROJECTS[idx];
+      activeFilter = proj.id;
 
-      if (activeFilter === 'all') {
-        currentVisibleItems = PROJECTS.flatMap(p => p.items.map(item => ({ ...item, brand: p.name })));
-        bannerTitle.textContent = 'All Brand Projects (1–11)';
-        bannerDesc.textContent = 'Complete showcase of poster designs, AI visuals, and brand campaigns by Ratana.';
-      } else {
-        const proj = PROJECTS.find(p => p.id === activeFilter);
-        currentVisibleItems = proj ? proj.items.map(item => ({ ...item, brand: proj.name })) : [];
-        bannerTitle.textContent = proj ? proj.name : '';
-        bannerDesc.textContent = proj ? proj.desc : '';
-      }
-      bannerCount.textContent = `${currentVisibleItems.length} Visuals`;
+      const prevProj = PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length];
+      const nextProj = PROJECTS[(idx + 1) % PROJECTS.length];
 
-      grid.innerHTML = currentVisibleItems.map((item, idx) => `
-        <button type="button" data-idx="${idx}" class="gallery-card card-hover group relative overflow-hidden rounded-2xl border border-crimson/10 bg-white text-left shadow-sm">
+      const first = proj.items[0] || {};
+      const thumb = first.type === 'video' ? first.poster : first.src;
+
+      document.getElementById('bp-logo').src = thumb || '';
+      document.getElementById('bp-title').textContent = proj.name;
+      document.getElementById('bp-desc').textContent = proj.desc;
+      document.getElementById('bp-count').textContent = `${proj.items.length} Visuals`;
+      document.getElementById('brand-prev-label').textContent = prevProj.short;
+      document.getElementById('brand-next-label').textContent = nextProj.short;
+      document.getElementById('brand-prev-btn').dataset.target = prevProj.id;
+      document.getElementById('brand-next-btn').dataset.target = nextProj.id;
+
+      currentVisibleItems = proj.items.map(item => ({ ...item, brand: proj.name }));
+      const grid = document.getElementById('brand-gallery-grid');
+      grid.innerHTML = currentVisibleItems.map((item, i) => `
+        <button type="button" data-idx="${i}" class="gallery-card card-hover group relative overflow-hidden rounded-2xl border border-crimson/10 bg-white text-left shadow-sm">
           <div class="relative aspect-[4/3] w-full overflow-hidden bg-cream-dark">
             <img src="${item.type === 'video' ? item.poster : item.src}" alt="${item.caption}" loading="lazy" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
             ${item.type === 'video' ? '<span class="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-crimson/95 px-2.5 py-1 text-[11px] font-semibold text-white shadow"><svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 fill-current" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>Video</span><span class="pointer-events-none absolute inset-0 flex items-center justify-center"><span class="flex h-12 w-12 items-center justify-center rounded-full bg-crimson/90 text-white shadow-lg transition group-hover:scale-110"><svg xmlns="http://www.w3.org/2000/svg" class="ml-0.5 h-5 w-5 fill-current" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></span></span>' : ''}
@@ -728,6 +779,36 @@
       grid.querySelectorAll('.gallery-card').forEach(card => {
         card.addEventListener('click', () => openLightbox(Number(card.dataset.idx)));
       });
+
+      document.getElementById('main-view').classList.add('hidden');
+      document.getElementById('brand-page-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      if (pushHash) {
+        try { window.location.hash = 'brand/' + proj.id; } catch (e) {}
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeBrandPage(scrollTargetId) {
+      document.getElementById('brand-page-view').classList.add('hidden');
+      document.getElementById('main-view').classList.remove('hidden');
+      if (scrollTargetId) {
+        try { window.location.hash = scrollTargetId; } catch (e) {}
+        const el = document.getElementById(scrollTargetId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function syncRouteFromHash() {
+      const hash = window.location.hash || '';
+      if (hash.startsWith('#brand/')) {
+        const id = hash.slice('#brand/'.length);
+        openBrandPage(id, false);
+      } else {
+        document.getElementById('brand-page-view').classList.add('hidden');
+        document.getElementById('main-view').classList.remove('hidden');
+      }
     }
 
     function openLightbox(idx) {
@@ -774,7 +855,28 @@
     document.addEventListener('DOMContentLoaded', () => {
       renderSkills();
       renderFilters();
-      renderGallery();
+      syncRouteFromHash();
+      window.addEventListener('hashchange', syncRouteFromHash);
+
+      document.getElementById('brand-back-btn').addEventListener('click', () => closeBrandPage('projects'));
+      document.getElementById('brand-back-bottom-btn').addEventListener('click', () => closeBrandPage('projects'));
+      document.getElementById('brand-contact-btn').addEventListener('click', () => closeBrandPage('contact'));
+      document.getElementById('brand-prev-btn').addEventListener('click', (e) => {
+        const target = e.currentTarget.dataset.target;
+        if (target) openBrandPage(target, true);
+      });
+      document.getElementById('brand-next-btn').addEventListener('click', (e) => {
+        const target = e.currentTarget.dataset.target;
+        if (target) openBrandPage(target, true);
+      });
+
+      document.querySelectorAll('header a[href^="#"]').forEach(link => {
+        link.addEventListener('click', () => {
+          document.getElementById('brand-page-view').classList.add('hidden');
+          document.getElementById('main-view').classList.remove('hidden');
+        });
+      });
+
       if (window.lucide) lucide.createIcons();
 
       const menuBtn = document.getElementById('mobile-menu-btn');

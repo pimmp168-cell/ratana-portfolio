@@ -530,7 +530,7 @@
       }
     ];
 
-    let activeFilter = 'all';
+    let activeFilter = 'kenji';
     let currentVisibleItems = [];
     let lightboxIndex = 0;
 
@@ -585,11 +585,7 @@
 
     function renderFilters() {
       const container = document.getElementById('project-filters');
-      const totalCount = PROJECTS.reduce((sum, p) => sum + p.items.length, 0);
-      const buttons = [
-        { id: 'all', label: `All Brands (${totalCount})` },
-        ...PROJECTS.map(p => ({ id: p.id, label: `${p.short} (${p.items.length})` }))
-      ];
+      const buttons = PROJECTS.map(p => ({ id: p.id, label: `${p.short} (${p.items.length})` }));
 
       container.innerHTML = buttons.map(btn => {
         const isActive = activeFilter === btn.id;
